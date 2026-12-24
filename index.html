@@ -1,662 +1,891 @@
 <!DOCTYPE html>
 <html lang="id" class="scroll-smooth">
+
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Agung Purbiantoro — IT Infrastructure &amp; Systems Portfolio</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
-  <script src="https://cdn.tailwindcss.com"></script>
-  <script>
-    tailwind.config = {
-      theme: {
-        extend: {
-          fontFamily: {
-            sans: ['Inter', 'system-ui', 'sans-serif'],
-            mono: ['JetBrains Mono', 'monospace'],
-          },
-          colors: {
-            surface: {
-              950: '#040812',
-              900: '#081122',
-              800: '#0e1d38',
-              700: '#162b52',
-            },
-            skytech: {
-              300: '#7dd3fc',
-              400: '#38bdf8',
-              500: '#0ea5e9',
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Agung Purbiantoro — IT Infrastructure &amp; Systems Portfolio</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap"
+        rel="stylesheet" />
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'system-ui', 'sans-serif'],
+                        mono: ['JetBrains Mono', 'monospace'],
+                    },
+                    colors: {
+                        surface: {
+                            950: '#040812',
+                            900: '#081122',
+                            800: '#0e1d38',
+                            700: '#162b52',
+                        },
+                        skytech: {
+                            300: '#7dd3fc',
+                            400: '#38bdf8',
+                            500: '#0ea5e9',
+                        }
+                    }
+                }
             }
-          }
+        };
+    </script>
+    <style>
+        .bg-mesh {
+            background-image:
+                radial-gradient(ellipse 80% 50% at 50% -10%, rgba(14, 165, 233, 0.22), transparent 60%),
+                linear-gradient(to right, rgba(148, 163, 184, 0.05) 1px, transparent 1px),
+                linear-gradient(to bottom, rgba(148, 163, 184, 0.05) 1px, transparent 1px);
+            background-size: 100% 100%, 44px 44px, 44px 44px;
         }
-      }
-    };
-  </script>
-  <style>
-    .bg-mesh {
-      background-image:
-        radial-gradient(ellipse 80% 50% at 50% -10%, rgba(14, 165, 233, 0.22), transparent 60%),
-        linear-gradient(to right, rgba(148, 163, 184, 0.05) 1px, transparent 1px),
-        linear-gradient(to bottom, rgba(148, 163, 184, 0.05) 1px, transparent 1px);
-      background-size: 100% 100%, 44px 44px, 44px 44px;
-    }
 
-    /* Spotlight & Tilt */
-    .glass-card {
-      position: relative;
-      overflow: hidden;
-      background: linear-gradient(155deg, rgba(14, 29, 56, 0.78), rgba(8, 17, 34, 0.72));
-      backdrop-filter: blur(14px);
-      -webkit-backdrop-filter: blur(14px);
-      border: 1px solid rgba(125, 211, 252, 0.16);
-      transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
-    }
-    .glass-card::before {
-      content: "";
-      position: absolute;
-      inset: 0;
-      background: radial-gradient(460px circle at var(--mx, 50%) var(--my, 50%), rgba(56, 189, 248, 0.16), transparent 60%);
-      opacity: 0;
-      transition: opacity 0.25s ease;
-      pointer-events: none;
-    }
-    .glass-card:hover::before { opacity: 1; }
-    .glass-card:hover {
-      border-color: rgba(56, 189, 248, 0.36);
-      box-shadow: 0 16px 40px -18px rgba(2, 132, 199, 0.35);
-    }
+        /* Spotlight & Tilt */
+        .glass-card {
+            position: relative;
+            overflow: hidden;
+            background: linear-gradient(155deg, rgba(14, 29, 56, 0.78), rgba(8, 17, 34, 0.72));
+            backdrop-filter: blur(14px);
+            -webkit-backdrop-filter: blur(14px);
+            border: 1px solid rgba(125, 211, 252, 0.16);
+            transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+        }
 
-    /* Marquee */
-    @keyframes marqueeSlide {
-      0% { transform: translateX(0); }
-      100% { transform: translateX(-50%); }
-    }
-    .marquee-track {
-      display: flex;
-      width: max-content;
-      animation: marqueeSlide 28s linear infinite;
-    }
-    .marquee-wrap:hover .marquee-track { animation-play-state: paused; }
+        .glass-card::before {
+            content: "";
+            position: absolute;
+            inset: 0;
+            background: radial-gradient(460px circle at var(--mx, 50%) var(--my, 50%), rgba(56, 189, 248, 0.16), transparent 60%);
+            opacity: 0;
+            transition: opacity 0.25s ease;
+            pointer-events: none;
+        }
 
-    /* Slide & Reveal */
-    @keyframes slideFade {
-      from { opacity: 0; transform: translateX(22px); }
-      to { opacity: 1; transform: translateX(0); }
-    }
-    .slide-enter { animation: slideFade 0.5s cubic-bezier(0.22, 1, 0.36, 1) both; }
+        .glass-card:hover::before {
+            opacity: 1;
+        }
 
-    @keyframes orbFloat {
-      0%, 100% { transform: translate3d(0, 0, 0) scale(1); }
-      50% { transform: translate3d(20px, -24px, 0) scale(1.06); }
-    }
-    .orb { animation: orbFloat 12s ease-in-out infinite; }
+        .glass-card:hover {
+            border-color: rgba(56, 189, 248, 0.36);
+            box-shadow: 0 16px 40px -18px rgba(2, 132, 199, 0.35);
+        }
 
-    .reveal {
-      opacity: 0;
-      transform: translateY(18px);
-      transition: opacity 0.65s cubic-bezier(0.22, 1, 0.36, 1), transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
-    }
-    .reveal.is-visible { opacity: 1; transform: translateY(0); }
+        /* Marquee */
+        @keyframes marqueeSlide {
+            0% {
+                transform: translateX(0);
+            }
 
-    .skill-bar { width: 0; transition: width 1.1s cubic-bezier(0.22, 1, 0.36, 1); }
+            100% {
+                transform: translateX(-50%);
+            }
+        }
 
-    /* Print / PDF Styling */
-    .print-only { display: none; }
+        .marquee-track {
+            display: flex;
+            width: max-content;
+            animation: marqueeSlide 28s linear infinite;
+        }
 
-    @page {
-      size: A4 portrait;
-      margin: 14mm 14mm 16mm 14mm;
-    }
+        .marquee-wrap:hover .marquee-track {
+            animation-play-state: paused;
+        }
 
-    @media print {
-      .no-print, .orb, #scroll-progress { display: none !important; }
-      .print-only { display: block !important; }
+        /* Slide & Reveal */
+        @keyframes slideFade {
+            from {
+                opacity: 0;
+                transform: translateX(22px);
+            }
 
-      html, body {
-        background: #ffffff !important;
-        color: #0f172a !important;
-        font-size: 10.5pt !important;
-        line-height: 1.45 !important;
-        overflow: visible !important;
-      }
-      .bg-mesh { background: none !important; }
-      main { max-width: 100% !important; padding: 0 !important; }
-      section { padding-top: 10pt !important; padding-bottom: 10pt !important; }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
 
-      .glass-card, .bg-surface-900\/85, .bg-surface-900\/90, .bg-surface-900\/80 {
-        background: #ffffff !important;
-        border: 1px solid #cbd5e1 !important;
-        box-shadow: none !important;
-        backdrop-filter: none !important;
-        -webkit-backdrop-filter: none !important;
-        color: #0f172a !important;
-      }
-      .glass-card::before { display: none !important; }
+        .slide-enter {
+            animation: slideFade 0.5s cubic-bezier(0.22, 1, 0.36, 1) both;
+        }
 
-      h1, h2, h3, .text-white { color: #0f172a !important; }
-      .text-slate-300, .text-slate-400 { color: #334155 !important; }
-      .text-skytech-400, .text-skytech-300 { color: #0369a1 !important; }
-      .text-emerald-400, .text-emerald-300 { color: #047857 !important; }
+        @keyframes orbFloat {
 
-      .reveal { opacity: 1 !important; transform: none !important; }
-      .skill-bar { transition: none !important; }
-      .avoid-break { break-inside: avoid; page-break-inside: avoid; }
-      .page-break-before { break-before: page; page-break-before: always; }
+            0%,
+            100% {
+                transform: translate3d(0, 0, 0) scale(1);
+            }
 
-      /* Sembunyikan banner foto besar saat print agar hemat halaman & fokus ke CV */
-      .hero-banner-img { display: none !important; }
-      .print-skill-track { background: #e2e8f0 !important; }
-      .print-skill-fill { background: #0284c7 !important; }
-    }
-  </style>
+            50% {
+                transform: translate3d(20px, -24px, 0) scale(1.06);
+            }
+        }
+
+        .orb {
+            animation: orbFloat 12s ease-in-out infinite;
+        }
+
+        .reveal {
+            opacity: 0;
+            transform: translateY(18px);
+            transition: opacity 0.65s cubic-bezier(0.22, 1, 0.36, 1), transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+
+        .reveal.is-visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .skill-bar {
+            width: 0;
+            transition: width 1.1s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+
+        /* Print / PDF Styling */
+        .print-only {
+            display: none;
+        }
+
+        @page {
+            size: A4 portrait;
+            margin: 14mm 14mm 16mm 14mm;
+        }
+
+        @media print {
+
+            .no-print,
+            .orb,
+            #scroll-progress {
+                display: none !important;
+            }
+
+            .print-only {
+                display: block !important;
+            }
+
+            html,
+            body {
+                background: #ffffff !important;
+                color: #0f172a !important;
+                font-size: 10.5pt !important;
+                line-height: 1.45 !important;
+                overflow: visible !important;
+            }
+
+            .bg-mesh {
+                background: none !important;
+            }
+
+            main {
+                max-width: 100% !important;
+                padding: 0 !important;
+            }
+
+            section {
+                padding-top: 10pt !important;
+                padding-bottom: 10pt !important;
+            }
+
+            .glass-card,
+            .bg-surface-900\/85,
+            .bg-surface-900\/90,
+            .bg-surface-900\/80 {
+                background: #ffffff !important;
+                border: 1px solid #cbd5e1 !important;
+                box-shadow: none !important;
+                backdrop-filter: none !important;
+                -webkit-backdrop-filter: none !important;
+                color: #0f172a !important;
+            }
+
+            .glass-card::before {
+                display: none !important;
+            }
+
+            h1,
+            h2,
+            h3,
+            .text-white {
+                color: #0f172a !important;
+            }
+
+            .text-slate-300,
+            .text-slate-400 {
+                color: #334155 !important;
+            }
+
+            .text-skytech-400,
+            .text-skytech-300 {
+                color: #0369a1 !important;
+            }
+
+            .text-emerald-400,
+            .text-emerald-300 {
+                color: #047857 !important;
+            }
+
+            .reveal {
+                opacity: 1 !important;
+                transform: none !important;
+            }
+
+            .skill-bar {
+                transition: none !important;
+            }
+
+            .avoid-break {
+                break-inside: avoid;
+                page-break-inside: avoid;
+            }
+
+            .page-break-before {
+                break-before: page;
+                page-break-before: always;
+            }
+
+            /* Sembunyikan banner foto besar saat print agar hemat halaman & fokus ke CV */
+            .hero-banner-img {
+                display: none !important;
+            }
+
+            .print-skill-track {
+                background: #e2e8f0 !important;
+            }
+
+            .print-skill-fill {
+                background: #0284c7 !important;
+            }
+        }
+    </style>
 </head>
-<body class="bg-surface-950 text-slate-100 antialiased bg-mesh relative overflow-x-hidden selection:bg-skytech-500/30 selection:text-skytech-300">
 
-  <!-- Scroll Progress Bar -->
-  <div id="scroll-progress" class="fixed top-0 left-0 h-[3px] w-0 bg-gradient-to-r from-skytech-500 via-cyan-300 to-indigo-400 z-[60] no-print"></div>
+<body
+    class="bg-surface-950 text-slate-100 antialiased bg-mesh relative overflow-x-hidden selection:bg-skytech-500/30 selection:text-skytech-300">
 
-  <!-- Ambient Orbs -->
-  <div class="pointer-events-none fixed inset-0 -z-10 overflow-hidden no-print">
-    <div class="orb absolute -top-24 -left-24 w-96 h-96 rounded-full bg-sky-500/15 blur-3xl"></div>
-    <div class="orb absolute top-1/3 -right-28 w-[28rem] h-[28rem] rounded-full bg-indigo-500/15 blur-3xl" style="animation-delay:-4s;"></div>
-    <div class="orb absolute -bottom-32 left-1/3 w-96 h-96 rounded-full bg-cyan-400/10 blur-3xl" style="animation-delay:-8s;"></div>
-  </div>
-
-  <!-- Navbar -->
-  <header class="sticky top-0 z-50 bg-surface-950/80 backdrop-blur-md border-b border-slate-800/80 no-print">
-    <div class="max-w-5xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-4">
-      <a href="#home" class="flex items-center gap-2.5 font-semibold text-white tracking-tight">
-        <span class="w-7 h-7 rounded-lg bg-skytech-500 text-surface-950 font-bold text-xs flex items-center justify-center shadow-[0_0_16px_rgba(14,165,233,0.45)]">AP</span>
-        <span>Workfolio<span class="text-skytech-400">.</span></span>
-      </a>
-
-      <nav class="hidden md:flex items-center gap-6 text-xs sm:text-sm text-slate-300">
-        <a href="#home" class="hover:text-white transition">Home</a>
-        <a href="#about" class="hover:text-white transition">About</a>
-        <a href="#services" class="hover:text-white transition">Services</a>
-        <a href="#skills" class="hover:text-white transition">Skills</a>
-        <a href="#portfolio" class="hover:text-white transition">Portfolio</a>
-        <a href="#experience" class="hover:text-white transition">Experience</a>
-        <a href="#contact" class="hover:text-white transition">Contact</a>
-      </nav>
-
-      <div class="flex items-center gap-2">
-        <button onclick="printResumePDF()" class="px-3.5 py-1.5 rounded-full text-xs font-semibold border border-skytech-400/40 text-skytech-300 hover:bg-skytech-500/15 transition cursor-pointer">
-          Export PDF
-        </button>
-        <a href="#contact" class="hidden sm:inline-flex px-3.5 py-1.5 rounded-full text-xs font-semibold bg-skytech-500 hover:bg-skytech-400 text-surface-950 transition">
-          Let&rsquo;s Talk &nearr;
-        </a>
-      </div>
-    </div>
-  </header>
-
-  <main id="home" class="max-w-5xl mx-auto px-4 sm:px-6">
-
-    <!-- Print-Only Header (muncul rapi di halaman 1 PDF) -->
-    <div class="print-only border-b-2 border-slate-800 pb-3 mb-4">
-      <div class="flex items-start justify-between gap-4">
-        <div>
-          <h1 class="text-2xl font-extrabold tracking-tight text-slate-900">Agung Purbiantoro</h1>
-          <p class="text-xs font-semibold uppercase tracking-wider text-sky-700">Leader IT Support &bull; Infrastructure, Network &amp; Systems</p>
-        </div>
-        <div class="text-right text-[9.5pt] text-slate-700 leading-snug">
-          <div>+62 856-9765-6629 &bull; apurbiantoro13@gmail.com</div>
-          <div>linkedin.com/in/agung-purbiantoro-a45b491b8 &bull; github.com/Agung-hub-13</div>
-          <div>Cengkareng, Jakarta Barat</div>
-        </div>
-      </div>
+    <!-- Scroll Progress Bar -->
+    <div id="scroll-progress"
+        class="fixed top-0 left-0 h-[3px] w-0 bg-gradient-to-r from-skytech-500 via-cyan-300 to-indigo-400 z-[60] no-print">
     </div>
 
-    <!-- Hero -->
-    <section class="pt-12 pb-10 text-center space-y-6 avoid-break">
-      <div class="flex flex-col items-center gap-3">
-        <div class="w-24 h-24 rounded-full p-[2px] bg-gradient-to-tr from-skytech-500 via-cyan-300 to-indigo-400 shadow-[0_0_32px_rgba(56,189,248,0.3)] no-print">
-          <div class="w-full h-full rounded-full bg-surface-900 overflow-hidden flex items-center justify-center">
-            <img
-              src="assets/profil.jpeg"
-              alt="Agung Purbiantoro"
-              class="w-full h-full object-cover object-top"
-              onerror="this.remove(); this.parentElement.innerHTML='<span class=\'font-bold text-xl text-skytech-300\'>AP</span>';"
-            />
-          </div>
-        </div>
-        <span class="inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs bg-surface-800/90 border border-emerald-400/30 text-emerald-300 no-print">
-          <span class="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse"></span>
-          Available for IT Lead &amp; Infrastructure Roles
-        </span>
-      </div>
+    <!-- Ambient Orbs -->
+    <div class="pointer-events-none fixed inset-0 -z-10 overflow-hidden no-print">
+        <div class="orb absolute -top-24 -left-24 w-96 h-96 rounded-full bg-sky-500/15 blur-3xl"></div>
+        <div class="orb absolute top-1/3 -right-28 w-[28rem] h-[28rem] rounded-full bg-indigo-500/15 blur-3xl"
+            style="animation-delay:-4s;"></div>
+        <div class="orb absolute -bottom-32 left-1/3 w-96 h-96 rounded-full bg-cyan-400/10 blur-3xl"
+            style="animation-delay:-8s;"></div>
+    </div>
 
-      <div class="space-y-2">
-        <p class="font-mono text-xs uppercase tracking-[0.2em] text-skytech-400 no-print">
-          <span id="typewriter">Leader IT Support</span><span class="animate-pulse">_</span>
-        </p>
-        <h1 class="text-3xl sm:text-5xl md:text-6xl font-extrabold tracking-tight text-white max-w-3xl mx-auto leading-[1.1] no-print">
-          I&rsquo;m Agung Purbiantoro, building <span class="text-skytech-400">resilient IT systems.</span>
-        </h1>
-      </div>
+    <!-- Navbar -->
+    <header class="sticky top-0 z-50 bg-surface-950/80 backdrop-blur-md border-b border-slate-800/80 no-print">
+        <div class="max-w-5xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-4">
+            <a href="#home" class="flex items-center gap-2.5 font-semibold text-white tracking-tight">
+                <span
+                    class="w-7 h-7 rounded-lg bg-skytech-500 text-surface-950 font-bold text-xs flex items-center justify-center shadow-[0_0_16px_rgba(14,165,233,0.45)]">AP</span>
+                <span>Workfolio<span class="text-skytech-400">.</span></span>
+            </a>
 
-      <p class="text-sm sm:text-base text-slate-300 max-w-2xl mx-auto leading-relaxed">
-        Berpengalaman di bidang IT Infrastructure, Network, Server, Software Development, dan IT Support.
-        Memiliki keahlian dalam pengelolaan jaringan, server, virtualisasi, VPN, firewall, serta pengembangan
-        aplikasi web dan mobile yang stabil, aman, dan mendukung kebutuhan bisnis perusahaan.
-      </p>
+            <nav class="hidden md:flex items-center gap-6 text-xs sm:text-sm text-slate-300">
+                <a href="#home" class="hover:text-white transition">Home</a>
+                <a href="#about" class="hover:text-white transition">About</a>
+                <a href="#services" class="hover:text-white transition">Services</a>
+                <a href="#skills" class="hover:text-white transition">Skills</a>
+                <a href="#portfolio" class="hover:text-white transition">Portfolio</a>
+                <a href="#experience" class="hover:text-white transition">Experience</a>
+                <a href="#contact" class="hover:text-white transition">Contact</a>
+            </nav>
 
-      <div class="flex flex-wrap items-center justify-center gap-3 pt-1 no-print">
-        <a href="#portfolio" class="px-5 py-2.5 rounded-full text-sm font-semibold bg-skytech-500 hover:bg-skytech-400 text-surface-950 transition">
-          Explore Showcase
-        </a>
-        <a href="#contact" class="px-5 py-2.5 rounded-full text-sm font-medium bg-surface-800 hover:bg-surface-700 border border-slate-700 text-white transition">
-          Let&rsquo;s Talk &rarr;
-        </a>
-      </div>
-
-      <div class="flex flex-wrap items-center justify-center gap-4 pt-1 text-xs text-slate-400 no-print">
-        <a href="https://github.com/Agung-hub-13" target="_blank" rel="noopener noreferrer" class="hover:text-skytech-400 transition">GitHub</a>
-        <span>&bull;</span>
-        <a href="https://www.linkedin.com/in/agung-purbiantoro-a45b491b8/" target="_blank" rel="noopener noreferrer" class="hover:text-skytech-400 transition">LinkedIn</a>
-        <span>&bull;</span>
-        <button onclick="copyText('apurbiantoro13@gmail.com', this)" class="hover:text-skytech-400 transition cursor-pointer">apurbiantoro13@gmail.com</button>
-        <span>&bull;</span>
-        <button onclick="copyText('+62 856-9765-6629', this)" class="hover:text-skytech-400 transition cursor-pointer">+62 856-9765-6629</button>
-      </div>
-    </section>
-
-    <!-- Auto-Slide Domain Marquee -->
-    <section class="py-5 border-y border-slate-800/80 space-y-2.5 no-print">
-      <p class="text-center font-mono text-[11px] uppercase tracking-[0.22em] text-slate-400">
-        Core Domains &amp; Operational Environments
-      </p>
-      <div class="marquee-wrap overflow-hidden">
-        <div class="marquee-track gap-3 pr-3 text-xs font-mono text-slate-300">
-          <span class="px-4 py-1.5 rounded-full bg-surface-900 border border-slate-800">MikroTik Routing</span>
-          <span class="px-4 py-1.5 rounded-full bg-surface-900 border border-slate-800">Linux &amp; Windows Server</span>
-          <span class="px-4 py-1.5 rounded-full bg-surface-900 border border-slate-800">Virtualization &amp; Backup</span>
-          <span class="px-4 py-1.5 rounded-full bg-surface-900 border border-slate-800">Site-to-Site VPN</span>
-          <span class="px-4 py-1.5 rounded-full bg-surface-900 border border-slate-800">Firewall &amp; Hardening</span>
-          <span class="px-4 py-1.5 rounded-full bg-surface-900 border border-slate-800">Web &amp; Mobile Apps</span>
-          <span class="px-4 py-1.5 rounded-full bg-surface-900 border border-slate-800">HRIS &amp; Payroll Ops</span>
-          <span class="px-4 py-1.5 rounded-full bg-surface-900 border border-slate-800">MikroTik Routing</span>
-          <span class="px-4 py-1.5 rounded-full bg-surface-900 border border-slate-800">Linux &amp; Windows Server</span>
-          <span class="px-4 py-1.5 rounded-full bg-surface-900 border border-slate-800">Virtualization &amp; Backup</span>
-          <span class="px-4 py-1.5 rounded-full bg-surface-900 border border-slate-800">Site-to-Site VPN</span>
-          <span class="px-4 py-1.5 rounded-full bg-surface-900 border border-slate-800">Firewall &amp; Hardening</span>
-          <span class="px-4 py-1.5 rounded-full bg-surface-900 border border-slate-800">Web &amp; Mobile Apps</span>
-          <span class="px-4 py-1.5 rounded-full bg-surface-900 border border-slate-800">HRIS &amp; Payroll Ops</span>
-        </div>
-      </div>
-    </section>
-
-    <!-- About & Metrics -->
-    <section id="about" class="py-14 space-y-7 reveal avoid-break">
-      <div class="text-center space-y-1.5 max-w-2xl mx-auto">
-        <h2 class="text-2xl sm:text-3xl font-bold text-white">About Me</h2>
-        <p class="text-sm text-slate-400">Latar belakang lintas fungsi dari administrasi, HRD/purchasing, hingga infrastruktur TI.</p>
-      </div>
-      <p class="text-center text-sm sm:text-base text-slate-300 max-w-3xl mx-auto leading-relaxed">
-        Saat ini menjabat sebagai Leader IT Support di PT Sentral Layanan Prima (Jakarta Pusat). Sebelumnya berpengalaman
-        sebagai SPV HRD, Admin Purchase, Staff Admin, Admin HR &amp; GA, dan Admin Data Entry—memberikan pemahaman
-        operasional bisnis yang kuat dalam merancang dan menjaga sistem TI.
-      </p>
-      <div class="grid grid-cols-2 md:grid-cols-4 gap-4">
-        <div class="glass-card rounded-2xl p-5 text-center">
-          <div class="text-2xl sm:text-3xl font-bold text-skytech-400">10+</div>
-          <div class="text-xs text-slate-400 mt-1">Years Experience</div>
-        </div>
-        <div class="glass-card rounded-2xl p-5 text-center">
-          <div class="text-2xl sm:text-3xl font-bold text-white">7</div>
-          <div class="text-xs text-slate-400 mt-1">Career Roles</div>
-        </div>
-        <div class="glass-card rounded-2xl p-5 text-center">
-          <div class="text-2xl sm:text-3xl font-bold text-emerald-400">2-Site</div>
-          <div class="text-xs text-slate-400 mt-1">Primary &amp; Backup Server</div>
-        </div>
-        <div class="glass-card rounded-2xl p-5 text-center">
-          <div class="text-2xl sm:text-3xl font-bold text-skytech-300">S1 SI</div>
-          <div class="text-xs text-slate-400 mt-1">Universitas Terbuka</div>
-        </div>
-      </div>
-    </section>
-
-    <!-- What I Do -->
-    <section id="services" class="py-12 space-y-6 reveal avoid-break">
-      <div class="text-center space-y-1">
-        <h2 class="text-2xl sm:text-3xl font-bold text-white">What I Do</h2>
-        <p class="text-sm text-slate-400">Fokus layanan dan tanggung jawab utama.</p>
-      </div>
-      <div class="divide-y divide-slate-800/90 border-y border-slate-800/90">
-        <div class="py-4 flex items-center justify-between gap-4 hover:bg-surface-900/60 px-3 rounded-xl transition">
-          <div class="flex items-baseline gap-5">
-            <span class="font-mono text-xs text-skytech-400">01</span>
-            <div>
-              <h3 class="font-semibold text-white">Server Infrastructure &amp; Backup</h3>
-              <p class="text-xs sm:text-sm text-slate-400">Membangun server utama dari nol hingga produksi serta server backup lintas lokasi.</p>
+            <div class="flex items-center gap-2">
+                <button onclick="printResumePDF()"
+                    class="px-3.5 py-1.5 rounded-full text-xs font-semibold border border-skytech-400/40 text-skytech-300 hover:bg-skytech-500/15 transition cursor-pointer">
+                    Export PDF
+                </button>
+                <a href="#contact"
+                    class="hidden sm:inline-flex px-3.5 py-1.5 rounded-full text-xs font-semibold bg-skytech-500 hover:bg-skytech-400 text-surface-950 transition">
+                    Let&rsquo;s Talk &nearr;
+                </a>
             </div>
-          </div>
-          <span class="text-slate-500 no-print">&nearr;</span>
         </div>
-        <div class="py-4 flex items-center justify-between gap-4 hover:bg-surface-900/60 px-3 rounded-xl transition">
-          <div class="flex items-baseline gap-5">
-            <span class="font-mono text-xs text-skytech-400">02</span>
-            <div>
-              <h3 class="font-semibold text-white">MikroTik Networking, VPN &amp; Firewall</h3>
-              <p class="text-xs sm:text-sm text-slate-400">Perancangan jaringan menyeluruh, konektivitas antar-site, dan keamanan akses.</p>
-            </div>
-          </div>
-          <span class="text-slate-500 no-print">&nearr;</span>
-        </div>
-        <div class="py-4 flex items-center justify-between gap-4 hover:bg-surface-900/60 px-3 rounded-xl transition">
-          <div class="flex items-baseline gap-5">
-            <span class="font-mono text-xs text-skytech-400">03</span>
-            <div>
-              <h3 class="font-semibold text-white">Virtualization &amp; Troubleshooting</h3>
-              <p class="text-xs sm:text-sm text-slate-400">Pemeliharaan rutin hardware/software, isolasi insiden, dan pencegahan downtime.</p>
-            </div>
-          </div>
-          <span class="text-slate-500 no-print">&nearr;</span>
-        </div>
-        <div class="py-4 flex items-center justify-between gap-4 hover:bg-surface-900/60 px-3 rounded-xl transition">
-          <div class="flex items-baseline gap-5">
-            <span class="font-mono text-xs text-skytech-400">04</span>
-            <div>
-              <h3 class="font-semibold text-white">Web &amp; Mobile Application Support</h3>
-              <p class="text-xs sm:text-sm text-slate-400">Pengembangan dan dukungan aplikasi internal untuk efisiensi operasional.</p>
-            </div>
-          </div>
-          <span class="text-slate-500 no-print">&nearr;</span>
-        </div>
-        <div class="py-4 flex items-center justify-between gap-4 hover:bg-surface-900/60 px-3 rounded-xl transition">
-          <div class="flex items-baseline gap-5">
-            <span class="font-mono text-xs text-skytech-400">05</span>
-            <div>
-              <h3 class="font-semibold text-white">HR, Procurement &amp; ERP Alignment</h3>
-              <p class="text-xs sm:text-sm text-slate-400">Penyelarasan rekrutmen, payroll, pembelian proyek, serta dokumen DO/Invoice/Faktur Pajak.</p>
-            </div>
-          </div>
-          <span class="text-slate-500 no-print">&nearr;</span>
-        </div>
-      </div>
-    </section>
+    </header>
 
-    <!-- Skills & Tools -->
-    <section id="skills" class="py-12 grid md:grid-cols-12 gap-8 items-start reveal avoid-break">
-      <div class="md:col-span-5 space-y-3">
-        <h2 class="text-2xl sm:text-3xl font-bold text-white">Skills &amp; Tools</h2>
-        <p class="text-sm text-slate-300 leading-relaxed">
-          Kombinasi eksekusi teknis infrastruktur dan ketertiban administrasi lintas divisi.
-        </p>
-        <div class="flex flex-wrap gap-2 text-xs">
-          <span class="px-3 py-1 rounded-full bg-surface-900 border border-slate-700 text-slate-200">MikroTik</span>
-          <span class="px-3 py-1 rounded-full bg-surface-900 border border-slate-700 text-slate-200">Virtualisasi</span>
-          <span class="px-3 py-1 rounded-full bg-surface-900 border border-slate-700 text-slate-200">VPN &amp; Firewall</span>
-          <span class="px-3 py-1 rounded-full bg-surface-900 border border-slate-700 text-slate-200">Web &amp; Mobile</span>
-          <span class="px-3 py-1 rounded-full bg-surface-900 border border-slate-700 text-slate-200">Leadership</span>
-        </div>
-      </div>
+    <main id="home" class="max-w-5xl mx-auto px-4 sm:px-6">
 
-      <div class="md:col-span-7 space-y-4 glass-card rounded-2xl p-6" id="skills-bars">
-        <div>
-          <div class="flex justify-between text-xs mb-1.5"><span>Server &amp; Backup Infrastructure</span><span class="text-skytech-400 font-mono">95%</span></div>
-          <div class="h-1.5 rounded-full bg-surface-800 print-skill-track overflow-hidden"><div class="skill-bar print-skill-fill h-full bg-skytech-400 rounded-full" data-width="95%"></div></div>
+        <!-- Print-Only Header (muncul rapi di halaman 1 PDF) -->
+        <div class="print-only border-b-2 border-slate-800 pb-3 mb-4">
+            <div class="flex items-start justify-between gap-4">
+                <div>
+                    <h1 class="text-2xl font-extrabold tracking-tight text-slate-900">Agung Purbiantoro</h1>
+                    <p class="text-xs font-semibold uppercase tracking-wider text-sky-700">Leader IT Support &bull;
+                        Infrastructure, Network &amp; Systems</p>
+                </div>
+                <div class="text-right text-[9.5pt] text-slate-700 leading-snug">
+                    <div>+62 856-9765-6629 &bull; apurbiantoro13@gmail.com</div>
+                    <div>linkedin.com/in/agung-purbiantoro-a45b491b8 &bull; github.com/Agung-hub-13</div>
+                    <div>Cengkareng, Jakarta Barat</div>
+                </div>
+            </div>
         </div>
-        <div>
-          <div class="flex justify-between text-xs mb-1.5"><span>MikroTik Network, VPN &amp; Firewall</span><span class="text-skytech-400 font-mono">92%</span></div>
-          <div class="h-1.5 rounded-full bg-surface-800 print-skill-track overflow-hidden"><div class="skill-bar print-skill-fill h-full bg-skytech-400 rounded-full" data-width="92%"></div></div>
-        </div>
-        <div>
-          <div class="flex justify-between text-xs mb-1.5"><span>Troubleshooting &amp; IT Support Leadership</span><span class="text-skytech-400 font-mono">94%</span></div>
-          <div class="h-1.5 rounded-full bg-surface-800 print-skill-track overflow-hidden"><div class="skill-bar print-skill-fill h-full bg-skytech-400 rounded-full" data-width="94%"></div></div>
-        </div>
-        <div>
-          <div class="flex justify-between text-xs mb-1.5"><span>Web &amp; Mobile App Development</span><span class="text-skytech-400 font-mono">85%</span></div>
-          <div class="h-1.5 rounded-full bg-surface-800 print-skill-track overflow-hidden"><div class="skill-bar print-skill-fill h-full bg-skytech-400 rounded-full" data-width="85%"></div></div>
-        </div>
-        <div>
-          <div class="flex justify-between text-xs mb-1.5"><span>HRD, Payroll &amp; Purchasing Admin</span><span class="text-skytech-400 font-mono">88%</span></div>
-          <div class="h-1.5 rounded-full bg-surface-800 print-skill-track overflow-hidden"><div class="skill-bar print-skill-fill h-full bg-skytech-400 rounded-full" data-width="88%"></div></div>
-        </div>
-      </div>
-    </section>
 
-    <!-- Auto-Sliding Showcase -->
-    <section id="portfolio" class="py-12 space-y-6 reveal no-print">
-      <div class="flex flex-wrap items-end justify-between gap-4">
-        <div>
-          <h2 class="text-2xl sm:text-3xl font-bold text-white">Portfolio Showcase</h2>
-          <p class="text-sm text-slate-400">Slide otomatis setiap beberapa detik (hover untuk jeda).</p>
-        </div>
-        <div class="flex items-center gap-2">
-          <button onclick="prevSlide()" class="px-3 py-1.5 rounded-lg bg-surface-900 border border-slate-700 text-xs hover:border-skytech-400 cursor-pointer">&larr;</button>
-          <button onclick="nextSlide()" class="px-3 py-1.5 rounded-lg bg-surface-900 border border-slate-700 text-xs hover:border-skytech-400 cursor-pointer">&rarr;</button>
-        </div>
-      </div>
+        <!-- Hero -->
+        <section class="pt-12 pb-10 text-center space-y-6 avoid-break">
+            <div class="flex flex-col items-center gap-3">
+                <div
+                    class="w-24 h-24 rounded-full p-[2px] bg-gradient-to-tr from-skytech-500 via-cyan-300 to-indigo-400 shadow-[0_0_32px_rgba(56,189,248,0.3)] no-print">
+                    <div
+                        class="w-full h-full rounded-full bg-surface-900 overflow-hidden flex items-center justify-center">
+                        <img src="assets/profil.jpeg" alt="Agung Purbiantoro"
+                            class="w-full h-full object-cover object-top"
+                            onerror="this.remove(); this.parentElement.innerHTML='<span class=\'font-bold text-xl text-skytech-300\'>AP</span>';" />
+                    </div>
+                </div>
+                <span
+                    class="inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs bg-surface-800/90 border border-emerald-400/30 text-emerald-300 no-print">
+                    <span class="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse"></span>
+                    Available for IT Lead &amp; Infrastructure Roles
+                </span>
+            </div>
 
-      <div
-        onmouseenter="stopAutoSlide()"
-        onmouseleave="startAutoSlide()"
-        class="glass-card rounded-3xl overflow-hidden grid md:grid-cols-12 hero-banner-img"
-      >
-        <div class="md:col-span-7 relative aspect-[16/9] bg-surface-950 overflow-hidden">
-          <img id="slide-img" src="assets/hero-noc.jpg" alt="Showcase" class="w-full h-full object-cover object-[50%_25%]" onerror="this.style.opacity='0.25'" />
-          <div class="absolute inset-0 bg-gradient-to-t from-surface-950/65 via-transparent to-transparent"></div>
-        </div>
-        <div id="slide-content" class="md:col-span-5 p-6 sm:p-8 flex flex-col justify-between gap-4 slide-enter">
-          <div class="space-y-2">
-            <span id="slide-tag" class="text-xs font-mono text-skytech-400">01 / 03 &bull; 2023 PRODUCTION</span>
-            <h3 id="slide-title" class="text-xl font-bold text-white">Infrastruktur Server Utama</h3>
-            <p id="slide-desc" class="text-sm text-slate-300 leading-relaxed">
-              Membangun infrastruktur server perusahaan dari nol hingga beroperasi penuh, termasuk server backup di lokasi berbeda dan konektivitas antar-site.
+            <div class="space-y-2">
+                <p class="font-mono text-xs uppercase tracking-[0.2em] text-skytech-400 no-print">
+                    <span id="typewriter">Leader IT Support</span><span class="animate-pulse">_</span>
+                </p>
+                <h1
+                    class="text-3xl sm:text-5xl md:text-6xl font-extrabold tracking-tight text-white max-w-3xl mx-auto leading-[1.1] no-print">
+                    I&rsquo;m Agung Purbiantoro, building <span class="text-skytech-400">resilient IT systems.</span>
+                </h1>
+            </div>
+
+            <p class="text-sm sm:text-base text-slate-300 max-w-2xl mx-auto leading-relaxed">
+                Berpengalaman di bidang IT Infrastructure, Network, Server, Software Development, dan IT Support.
+                Memiliki keahlian dalam pengelolaan jaringan, server, virtualisasi, VPN, firewall, serta pengembangan
+                aplikasi web dan mobile yang stabil, aman, dan mendukung kebutuhan bisnis perusahaan.
             </p>
-          </div>
-          <div class="flex items-center justify-between pt-2">
-            <div class="flex gap-1.5" id="slide-dots"></div>
-            <button onclick="openCurrentModal()" class="text-xs font-semibold text-skytech-400 hover:underline cursor-pointer">Detail &rarr;</button>
-          </div>
-        </div>
-      </div>
-    </section>
 
-    <!-- Experience & Education -->
-    <section id="experience" class="py-12 space-y-6 reveal page-break-before">
-      <div class="text-center space-y-1">
-        <h2 class="text-2xl sm:text-3xl font-bold text-white">Experience &amp; Education</h2>
-        <p class="text-sm text-slate-400">Riwayat karier dan pendidikan sesuai dokumen CV.</p>
-      </div>
-      <div class="grid md:grid-cols-2 gap-4">
-        <div class="glass-card rounded-2xl p-5 space-y-1 avoid-break">
-          <div class="flex justify-between text-xs text-skytech-400 font-mono"><span>PT Sentral Layanan Prima</span><span>Oct 2022 - Present</span></div>
-          <h3 class="font-bold text-white">Leader IT Support &bull; Jakarta Pusat</h3>
-          <p class="text-xs text-slate-300 leading-relaxed">Server utama dari nol, server backup lintas lokasi, konektivitas antar-site, dan jaringan MikroTik menyeluruh.</p>
-        </div>
-        <div class="glass-card rounded-2xl p-5 space-y-1 avoid-break">
-          <div class="flex justify-between text-xs text-skytech-400 font-mono"><span>PT Sumber Klik Sejahtera</span><span>Jan 2021 - Jun 2022</span></div>
-          <h3 class="font-bold text-white">SPV HRD &bull; Jakarta Pusat</h3>
-          <p class="text-xs text-slate-300 leading-relaxed">Penggajian mingguan &amp; bulanan serta rekrutmen kebutuhan tiap divisi.</p>
-        </div>
-        <div class="glass-card rounded-2xl p-5 space-y-1 avoid-break">
-          <div class="flex justify-between text-xs text-slate-400 font-mono"><span>PT Berdikari Pondasi Perkasa</span><span>Jul 2020 - Dec 2020</span></div>
-          <h3 class="font-bold text-white">Admin Purchase &bull; Jakarta Barat</h3>
-          <p class="text-xs text-slate-300 leading-relaxed">Pembelian kebutuhan proyek per pool &amp; penataan data agar mudah dicari.</p>
-        </div>
-        <div class="glass-card rounded-2xl p-5 space-y-1 avoid-break">
-          <div class="flex justify-between text-xs text-slate-400 font-mono"><span>PT Honindo Utama Semesta</span><span>Nov 2017 - Jun 2020</span></div>
-          <h3 class="font-bold text-white">Staff Admin &bull; Tangerang</h3>
-          <p class="text-xs text-slate-300 leading-relaxed">Input pembelian proyek serta maintenance hardware dan software.</p>
-        </div>
-        <div class="glass-card rounded-2xl p-5 space-y-1 avoid-break">
-          <div class="flex justify-between text-xs text-slate-400 font-mono"><span>PT Maxindo Mintra Solusi</span><span>Nov 2016 - Jan 2017</span></div>
-          <h3 class="font-bold text-white">Admin HR &amp; GA &bull; Jakarta Barat</h3>
-          <p class="text-xs text-slate-300 leading-relaxed">Penjadwalan driver, servis kendaraan, data kandidat, OB, dan kebersihan gedung.</p>
-        </div>
-        <div class="glass-card rounded-2xl p-5 space-y-1 avoid-break">
-          <div class="flex justify-between text-xs text-slate-400 font-mono"><span>PT Tiki Jalur Nugraha Ekakurir</span><span>Jun 2015 - Jul 2016</span></div>
-          <h3 class="font-bold text-white">Admin Data Entry</h3>
-          <p class="text-xs text-slate-300 leading-relaxed">Input paket konsumen, pembuatan resi, dan penataan lokasi gudang.</p>
-        </div>
-        <div class="glass-card rounded-2xl p-5 space-y-1 avoid-break">
-          <div class="flex justify-between text-xs text-slate-400 font-mono"><span>CV Jaya Makmur Abadi</span><span>Aug 2013 - May 2015</span></div>
-          <h3 class="font-bold text-white">Staff Admin &bull; Jakarta Utara</h3>
-          <p class="text-xs text-slate-300 leading-relaxed">Absensi, data WO produksi, serta pembuatan DO, Invoice, dan Faktur Pajak.</p>
-        </div>
-        <div class="glass-card rounded-2xl p-5 space-y-1 avoid-break">
-          <div class="flex justify-between text-xs text-skytech-400 font-mono"><span>Education</span><span>2010 - 2026</span></div>
-          <h3 class="font-bold text-white">Universitas Terbuka &amp; SMK PGRI 35</h3>
-          <p class="text-xs text-slate-300 leading-relaxed">S1 Sistem Informasi (Jul 2023 - Jun 2026) &bull; Administrasi Perkantoran (Jul 2010 - Jun 2013).</p>
-        </div>
-      </div>
-    </section>
+            <div class="flex flex-wrap items-center justify-center gap-3 pt-1 no-print">
+                <a href="#portfolio"
+                    class="px-5 py-2.5 rounded-full text-sm font-semibold bg-skytech-500 hover:bg-skytech-400 text-surface-950 transition">
+                    Explore Showcase
+                </a>
+                <a href="#contact"
+                    class="px-5 py-2.5 rounded-full text-sm font-medium bg-surface-800 hover:bg-surface-700 border border-slate-700 text-white transition">
+                    Let&rsquo;s Talk &rarr;
+                </a>
+            </div>
 
-    <!-- Contact -->
-    <section id="contact" class="py-12 pb-20 no-print reveal">
-      <div class="glass-card rounded-3xl p-7 sm:p-10 grid md:grid-cols-2 gap-8">
-        <div class="space-y-3">
-          <h2 class="text-2xl sm:text-3xl font-bold text-white">Let&rsquo;s Work Together</h2>
-          <p class="text-sm text-slate-300 leading-relaxed">
-            Jl. Rusunawa Pesakih Blok H No.615 RT.016/014, Kel. Duri Kosambi, Kec. Cengkareng, Jakarta Barat.
-          </p>
-          <p class="text-sm text-slate-300">Telp: <button onclick="copyText('+62 856-9765-6629', this)" class="text-skytech-400 hover:underline cursor-pointer">+62 856-9765-6629</button></p>
-          <p class="text-sm text-slate-300">Email: <button onclick="copyText('apurbiantoro13@gmail.com', this)" class="text-skytech-400 hover:underline cursor-pointer">apurbiantoro13@gmail.com</button></p>
-        </div>
-        <form onsubmit="sendMailto(event)" class="space-y-3">
-          <input id="senderName" type="text" required placeholder="Nama / Perusahaan" class="w-full px-4 py-2.5 rounded-xl bg-surface-950 border border-slate-700 text-sm text-white focus:outline-none focus:border-skytech-400" />
-          <input id="roleTitle" type="text" required placeholder="Posisi yang ditawarkan" class="w-full px-4 py-2.5 rounded-xl bg-surface-950 border border-slate-700 text-sm text-white focus:outline-none focus:border-skytech-400" />
-          <textarea id="message" rows="3" required placeholder="Detail wawancara atau pesan..." class="w-full px-4 py-2.5 rounded-xl bg-surface-950 border border-slate-700 text-sm text-white focus:outline-none focus:border-skytech-400"></textarea>
-          <button type="submit" class="w-full py-2.5 rounded-xl bg-skytech-500 hover:bg-skytech-400 text-surface-950 font-semibold text-sm transition cursor-pointer">
-            Kirim Draft Email
-          </button>
-        </form>
-      </div>
-    </section>
-  </main>
+            <div class="flex flex-wrap items-center justify-center gap-4 pt-1 text-xs text-slate-400 no-print">
+                <a href="https://github.com/Agung-hub-13" target="_blank" rel="noopener noreferrer"
+                    class="hover:text-skytech-400 transition">GitHub</a>
+                <span>&bull;</span>
+                <a href="https://www.linkedin.com/in/agung-purbiantoro-a45b491b8/" target="_blank"
+                    rel="noopener noreferrer" class="hover:text-skytech-400 transition">LinkedIn</a>
+                <span>&bull;</span>
+                <button onclick="copyText('apurbiantoro13@gmail.com', this)"
+                    class="hover:text-skytech-400 transition cursor-pointer">apurbiantoro13@gmail.com</button>
+                <span>&bull;</span>
+                <button onclick="copyText('+62 856-9765-6629', this)"
+                    class="hover:text-skytech-400 transition cursor-pointer">+62 856-9765-6629</button>
+            </div>
+        </section>
 
-  <!-- Modal -->
-  <div id="modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/75 p-4 no-print" onclick="if(event.target===this) closeModal()">
-    <div class="bg-surface-900 border border-slate-700 rounded-2xl max-w-md w-full p-6 space-y-3">
-      <div class="flex justify-between items-start">
-        <h3 id="m-title" class="text-lg font-bold text-white"></h3>
-        <button onclick="closeModal()" class="text-xs text-slate-400 hover:text-white cursor-pointer">Tutup</button>
-      </div>
-      <p id="m-desc" class="text-sm text-slate-300 leading-relaxed"></p>
+        <!-- Auto-Slide Domain Marquee -->
+        <section class="py-5 border-y border-slate-800/80 space-y-2.5 no-print">
+            <p class="text-center font-mono text-[11px] uppercase tracking-[0.22em] text-slate-400">
+                Core Domains &amp; Operational Environments
+            </p>
+            <div class="marquee-wrap overflow-hidden">
+                <div class="marquee-track gap-3 pr-3 text-xs font-mono text-slate-300">
+                    <span class="px-4 py-1.5 rounded-full bg-surface-900 border border-slate-800">MikroTik
+                        Routing</span>
+                    <span class="px-4 py-1.5 rounded-full bg-surface-900 border border-slate-800">Linux &amp; Windows
+                        Server</span>
+                    <span class="px-4 py-1.5 rounded-full bg-surface-900 border border-slate-800">Virtualization &amp;
+                        Backup</span>
+                    <span class="px-4 py-1.5 rounded-full bg-surface-900 border border-slate-800">Site-to-Site
+                        VPN</span>
+                    <span class="px-4 py-1.5 rounded-full bg-surface-900 border border-slate-800">Firewall &amp;
+                        Hardening</span>
+                    <span class="px-4 py-1.5 rounded-full bg-surface-900 border border-slate-800">Web &amp; Mobile
+                        Apps</span>
+                    <span class="px-4 py-1.5 rounded-full bg-surface-900 border border-slate-800">HRIS &amp; Payroll
+                        Ops</span>
+                    <span class="px-4 py-1.5 rounded-full bg-surface-900 border border-slate-800">MikroTik
+                        Routing</span>
+                    <span class="px-4 py-1.5 rounded-full bg-surface-900 border border-slate-800">Linux &amp; Windows
+                        Server</span>
+                    <span class="px-4 py-1.5 rounded-full bg-surface-900 border border-slate-800">Virtualization &amp;
+                        Backup</span>
+                    <span class="px-4 py-1.5 rounded-full bg-surface-900 border border-slate-800">Site-to-Site
+                        VPN</span>
+                    <span class="px-4 py-1.5 rounded-full bg-surface-900 border border-slate-800">Firewall &amp;
+                        Hardening</span>
+                    <span class="px-4 py-1.5 rounded-full bg-surface-900 border border-slate-800">Web &amp; Mobile
+                        Apps</span>
+                    <span class="px-4 py-1.5 rounded-full bg-surface-900 border border-slate-800">HRIS &amp; Payroll
+                        Ops</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- About & Metrics -->
+        <section id="about" class="py-14 space-y-7 reveal avoid-break">
+            <div class="text-center space-y-1.5 max-w-2xl mx-auto">
+                <h2 class="text-2xl sm:text-3xl font-bold text-white">About Me</h2>
+                <p class="text-sm text-slate-400">Latar belakang lintas fungsi dari administrasi, HRD/purchasing, hingga
+                    infrastruktur TI.</p>
+            </div>
+            <p class="text-center text-sm sm:text-base text-slate-300 max-w-3xl mx-auto leading-relaxed">
+                Saat ini menjabat sebagai Leader IT Support di PT Sentral Layanan Prima (Jakarta Pusat). Sebelumnya
+                berpengalaman
+                sebagai SPV HRD, Admin Purchase, Staff Admin, Admin HR &amp; GA, dan Admin Data Entry—memberikan
+                pemahaman
+                operasional bisnis yang kuat dalam merancang dan menjaga sistem TI.
+            </p>
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-4">
+                <div class="glass-card rounded-2xl p-5 text-center">
+                    <div class="text-2xl sm:text-3xl font-bold text-skytech-400">10+</div>
+                    <div class="text-xs text-slate-400 mt-1">Years Experience</div>
+                </div>
+                <div class="glass-card rounded-2xl p-5 text-center">
+                    <div class="text-2xl sm:text-3xl font-bold text-white">7</div>
+                    <div class="text-xs text-slate-400 mt-1">Career Roles</div>
+                </div>
+                <div class="glass-card rounded-2xl p-5 text-center">
+                    <div class="text-2xl sm:text-3xl font-bold text-emerald-400">2-Site</div>
+                    <div class="text-xs text-slate-400 mt-1">Primary &amp; Backup Server</div>
+                </div>
+                <div class="glass-card rounded-2xl p-5 text-center">
+                    <div class="text-2xl sm:text-3xl font-bold text-skytech-300">S1 SI</div>
+                    <div class="text-xs text-slate-400 mt-1">Universitas Terbuka</div>
+                </div>
+            </div>
+        </section>
+
+        <!-- What I Do -->
+        <section id="services" class="py-12 space-y-6 reveal avoid-break">
+            <div class="text-center space-y-1">
+                <h2 class="text-2xl sm:text-3xl font-bold text-white">What I Do</h2>
+                <p class="text-sm text-slate-400">Fokus layanan dan tanggung jawab utama.</p>
+            </div>
+            <div class="divide-y divide-slate-800/90 border-y border-slate-800/90">
+                <div
+                    class="py-4 flex items-center justify-between gap-4 hover:bg-surface-900/60 px-3 rounded-xl transition">
+                    <div class="flex items-baseline gap-5">
+                        <span class="font-mono text-xs text-skytech-400">01</span>
+                        <div>
+                            <h3 class="font-semibold text-white">Server Infrastructure &amp; Backup</h3>
+                            <p class="text-xs sm:text-sm text-slate-400">Membangun server utama dari nol hingga produksi
+                                serta server backup lintas lokasi.</p>
+                        </div>
+                    </div>
+                    <span class="text-slate-500 no-print">&nearr;</span>
+                </div>
+                <div
+                    class="py-4 flex items-center justify-between gap-4 hover:bg-surface-900/60 px-3 rounded-xl transition">
+                    <div class="flex items-baseline gap-5">
+                        <span class="font-mono text-xs text-skytech-400">02</span>
+                        <div>
+                            <h3 class="font-semibold text-white">MikroTik Networking, VPN &amp; Firewall</h3>
+                            <p class="text-xs sm:text-sm text-slate-400">Perancangan jaringan menyeluruh, konektivitas
+                                antar-site, dan keamanan akses.</p>
+                        </div>
+                    </div>
+                    <span class="text-slate-500 no-print">&nearr;</span>
+                </div>
+                <div
+                    class="py-4 flex items-center justify-between gap-4 hover:bg-surface-900/60 px-3 rounded-xl transition">
+                    <div class="flex items-baseline gap-5">
+                        <span class="font-mono text-xs text-skytech-400">03</span>
+                        <div>
+                            <h3 class="font-semibold text-white">Virtualization &amp; Troubleshooting</h3>
+                            <p class="text-xs sm:text-sm text-slate-400">Pemeliharaan rutin hardware/software, isolasi
+                                insiden, dan pencegahan downtime.</p>
+                        </div>
+                    </div>
+                    <span class="text-slate-500 no-print">&nearr;</span>
+                </div>
+                <div
+                    class="py-4 flex items-center justify-between gap-4 hover:bg-surface-900/60 px-3 rounded-xl transition">
+                    <div class="flex items-baseline gap-5">
+                        <span class="font-mono text-xs text-skytech-400">04</span>
+                        <div>
+                            <h3 class="font-semibold text-white">Web &amp; Mobile Application Support</h3>
+                            <p class="text-xs sm:text-sm text-slate-400">Pengembangan dan dukungan aplikasi internal
+                                untuk efisiensi operasional.</p>
+                        </div>
+                    </div>
+                    <span class="text-slate-500 no-print">&nearr;</span>
+                </div>
+                <div
+                    class="py-4 flex items-center justify-between gap-4 hover:bg-surface-900/60 px-3 rounded-xl transition">
+                    <div class="flex items-baseline gap-5">
+                        <span class="font-mono text-xs text-skytech-400">05</span>
+                        <div>
+                            <h3 class="font-semibold text-white">HR, Procurement &amp; ERP Alignment</h3>
+                            <p class="text-xs sm:text-sm text-slate-400">Penyelarasan rekrutmen, payroll, pembelian
+                                proyek, serta dokumen DO/Invoice/Faktur Pajak.</p>
+                        </div>
+                    </div>
+                    <span class="text-slate-500 no-print">&nearr;</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- Skills & Tools -->
+        <section id="skills" class="py-12 grid md:grid-cols-12 gap-8 items-start reveal avoid-break">
+            <div class="md:col-span-5 space-y-3">
+                <h2 class="text-2xl sm:text-3xl font-bold text-white">Skills &amp; Tools</h2>
+                <p class="text-sm text-slate-300 leading-relaxed">
+                    Kombinasi eksekusi teknis infrastruktur dan ketertiban administrasi lintas divisi.
+                </p>
+                <div class="flex flex-wrap gap-2 text-xs">
+                    <span
+                        class="px-3 py-1 rounded-full bg-surface-900 border border-slate-700 text-slate-200">MikroTik</span>
+                    <span
+                        class="px-3 py-1 rounded-full bg-surface-900 border border-slate-700 text-slate-200">Virtualisasi</span>
+                    <span class="px-3 py-1 rounded-full bg-surface-900 border border-slate-700 text-slate-200">VPN &amp;
+                        Firewall</span>
+                    <span class="px-3 py-1 rounded-full bg-surface-900 border border-slate-700 text-slate-200">Web &amp;
+                        Mobile</span>
+                    <span
+                        class="px-3 py-1 rounded-full bg-surface-900 border border-slate-700 text-slate-200">Leadership</span>
+                </div>
+            </div>
+
+            <div class="md:col-span-7 space-y-4 glass-card rounded-2xl p-6" id="skills-bars">
+                <div>
+                    <div class="flex justify-between text-xs mb-1.5"><span>Server &amp; Backup
+                            Infrastructure</span><span class="text-skytech-400 font-mono">95%</span></div>
+                    <div class="h-1.5 rounded-full bg-surface-800 print-skill-track overflow-hidden">
+                        <div class="skill-bar print-skill-fill h-full bg-skytech-400 rounded-full" data-width="95%">
+                        </div>
+                    </div>
+                </div>
+                <div>
+                    <div class="flex justify-between text-xs mb-1.5"><span>MikroTik Network, VPN &amp;
+                            Firewall</span><span class="text-skytech-400 font-mono">92%</span></div>
+                    <div class="h-1.5 rounded-full bg-surface-800 print-skill-track overflow-hidden">
+                        <div class="skill-bar print-skill-fill h-full bg-skytech-400 rounded-full" data-width="92%">
+                        </div>
+                    </div>
+                </div>
+                <div>
+                    <div class="flex justify-between text-xs mb-1.5"><span>Troubleshooting &amp; IT Support
+                            Leadership</span><span class="text-skytech-400 font-mono">94%</span></div>
+                    <div class="h-1.5 rounded-full bg-surface-800 print-skill-track overflow-hidden">
+                        <div class="skill-bar print-skill-fill h-full bg-skytech-400 rounded-full" data-width="94%">
+                        </div>
+                    </div>
+                </div>
+                <div>
+                    <div class="flex justify-between text-xs mb-1.5"><span>Web &amp; Mobile App Development</span><span
+                            class="text-skytech-400 font-mono">85%</span></div>
+                    <div class="h-1.5 rounded-full bg-surface-800 print-skill-track overflow-hidden">
+                        <div class="skill-bar print-skill-fill h-full bg-skytech-400 rounded-full" data-width="85%">
+                        </div>
+                    </div>
+                </div>
+                <div>
+                    <div class="flex justify-between text-xs mb-1.5"><span>HRD, Payroll &amp; Purchasing
+                            Admin</span><span class="text-skytech-400 font-mono">88%</span></div>
+                    <div class="h-1.5 rounded-full bg-surface-800 print-skill-track overflow-hidden">
+                        <div class="skill-bar print-skill-fill h-full bg-skytech-400 rounded-full" data-width="88%">
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Auto-Sliding Showcase -->
+        <section id="portfolio" class="py-12 space-y-6 reveal no-print">
+            <div class="flex flex-wrap items-end justify-between gap-4">
+                <div>
+                    <h2 class="text-2xl sm:text-3xl font-bold text-white">Portfolio Showcase</h2>
+                    <p class="text-sm text-slate-400">Slide otomatis setiap beberapa detik (hover untuk jeda).</p>
+                </div>
+                <div class="flex items-center gap-2">
+                    <button onclick="prevSlide()"
+                        class="px-3 py-1.5 rounded-lg bg-surface-900 border border-slate-700 text-xs hover:border-skytech-400 cursor-pointer">&larr;</button>
+                    <button onclick="nextSlide()"
+                        class="px-3 py-1.5 rounded-lg bg-surface-900 border border-slate-700 text-xs hover:border-skytech-400 cursor-pointer">&rarr;</button>
+                </div>
+            </div>
+
+            <div onmouseenter="stopAutoSlide()" onmouseleave="startAutoSlide()"
+                class="glass-card rounded-3xl overflow-hidden grid md:grid-cols-12 hero-banner-img">
+                <div class="md:col-span-7 relative aspect-[16/9] bg-surface-950 overflow-hidden">
+                    <img id="slide-img" src="assets/hero-noc.jpg" alt="Showcase"
+                        class="w-full h-full object-cover object-[50%_25%]" onerror="this.style.opacity='0.25'" />
+                    <div class="absolute inset-0 bg-gradient-to-t from-surface-950/65 via-transparent to-transparent">
+                    </div>
+                </div>
+                <div id="slide-content"
+                    class="md:col-span-5 p-6 sm:p-8 flex flex-col justify-between gap-4 slide-enter">
+                    <div class="space-y-2">
+                        <span id="slide-tag" class="text-xs font-mono text-skytech-400">01 / 03 &bull; 2023
+                            PRODUCTION</span>
+                        <h3 id="slide-title" class="text-xl font-bold text-white">Infrastruktur Server Utama</h3>
+                        <p id="slide-desc" class="text-sm text-slate-300 leading-relaxed">
+                            Membangun infrastruktur server perusahaan dari nol hingga beroperasi penuh, termasuk server
+                            backup di lokasi berbeda dan konektivitas antar-site.
+                        </p>
+                    </div>
+                    <div class="flex items-center justify-between pt-2">
+                        <div class="flex gap-1.5" id="slide-dots"></div>
+                        <button onclick="openCurrentModal()"
+                            class="text-xs font-semibold text-skytech-400 hover:underline cursor-pointer">Detail
+                            &rarr;</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Experience & Education -->
+        <section id="experience" class="py-12 space-y-6 reveal page-break-before">
+            <div class="text-center space-y-1">
+                <h2 class="text-2xl sm:text-3xl font-bold text-white">Experience &amp; Education</h2>
+                <p class="text-sm text-slate-400">Riwayat karier dan pendidikan sesuai dokumen CV.</p>
+            </div>
+            <div class="grid md:grid-cols-2 gap-4">
+                <div class="glass-card rounded-2xl p-5 space-y-1 avoid-break">
+                    <div class="flex justify-between text-xs text-skytech-400 font-mono"><span>PT Sentral Layanan
+                            Prima</span><span>Oct 2022 - Present</span></div>
+                    <h3 class="font-bold text-white">Leader IT Support &bull; Jakarta Pusat</h3>
+                    <p class="text-xs text-slate-300 leading-relaxed">Server utama dari nol, server backup lintas
+                        lokasi, konektivitas antar-site, dan jaringan MikroTik menyeluruh.</p>
+                </div>
+                <div class="glass-card rounded-2xl p-5 space-y-1 avoid-break">
+                    <div class="flex justify-between text-xs text-skytech-400 font-mono"><span>PT Sumber Klik
+                            Sejahtera</span><span>Jan 2021 - Jun 2022</span></div>
+                    <h3 class="font-bold text-white">SPV HRD &bull; Jakarta Pusat</h3>
+                    <p class="text-xs text-slate-300 leading-relaxed">Penggajian mingguan &amp; bulanan serta rekrutmen
+                        kebutuhan tiap divisi.</p>
+                </div>
+                <div class="glass-card rounded-2xl p-5 space-y-1 avoid-break">
+                    <div class="flex justify-between text-xs text-slate-400 font-mono"><span>PT Berdikari Pondasi
+                            Perkasa</span><span>Jul 2020 - Dec 2020</span></div>
+                    <h3 class="font-bold text-white">Admin Purchase &bull; Jakarta Barat</h3>
+                    <p class="text-xs text-slate-300 leading-relaxed">Pembelian kebutuhan proyek per pool &amp; penataan
+                        data agar mudah dicari.</p>
+                </div>
+                <div class="glass-card rounded-2xl p-5 space-y-1 avoid-break">
+                    <div class="flex justify-between text-xs text-slate-400 font-mono"><span>PT Honindo Utama
+                            Semesta</span><span>Nov 2017 - Jun 2020</span></div>
+                    <h3 class="font-bold text-white">Staff Admin &bull; Tangerang</h3>
+                    <p class="text-xs text-slate-300 leading-relaxed">Input pembelian proyek serta maintenance hardware
+                        dan software.</p>
+                </div>
+                <div class="glass-card rounded-2xl p-5 space-y-1 avoid-break">
+                    <div class="flex justify-between text-xs text-slate-400 font-mono"><span>PT Maxindo Mintra
+                            Solusi</span><span>Nov 2016 - Jan 2017</span></div>
+                    <h3 class="font-bold text-white">Admin HR &amp; GA &bull; Jakarta Barat</h3>
+                    <p class="text-xs text-slate-300 leading-relaxed">Penjadwalan driver, servis kendaraan, data
+                        kandidat, OB, dan kebersihan gedung.</p>
+                </div>
+                <div class="glass-card rounded-2xl p-5 space-y-1 avoid-break">
+                    <div class="flex justify-between text-xs text-slate-400 font-mono"><span>PT Tiki Jalur Nugraha
+                            Ekakurir</span><span>Jun 2015 - Jul 2016</span></div>
+                    <h3 class="font-bold text-white">Admin Data Entry</h3>
+                    <p class="text-xs text-slate-300 leading-relaxed">Input paket konsumen, pembuatan resi, dan penataan
+                        lokasi gudang.</p>
+                </div>
+                <div class="glass-card rounded-2xl p-5 space-y-1 avoid-break">
+                    <div class="flex justify-between text-xs text-slate-400 font-mono"><span>CV Jaya Makmur
+                            Abadi</span><span>Aug 2013 - May 2015</span></div>
+                    <h3 class="font-bold text-white">Staff Admin &bull; Jakarta Utara</h3>
+                    <p class="text-xs text-slate-300 leading-relaxed">Absensi, data WO produksi, serta pembuatan DO,
+                        Invoice, dan Faktur Pajak.</p>
+                </div>
+                <div class="glass-card rounded-2xl p-5 space-y-1 avoid-break">
+                    <div class="flex justify-between text-xs text-skytech-400 font-mono">
+                        <span>Education</span><span>2010 - 2026</span></div>
+                    <h3 class="font-bold text-white">Universitas Terbuka &amp; SMK PGRI 35</h3>
+                    <p class="text-xs text-slate-300 leading-relaxed">S1 Sistem Informasi (Jul 2023 - Jun 2026) &bull;
+                        Administrasi Perkantoran (Jul 2010 - Jun 2013).</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Contact -->
+        <section id="contact" class="py-12 pb-20 no-print reveal">
+            <div class="glass-card rounded-3xl p-7 sm:p-10 grid md:grid-cols-2 gap-8">
+                <div class="space-y-3">
+                    <h2 class="text-2xl sm:text-3xl font-bold text-white">Let&rsquo;s Work Together</h2>
+                    <p class="text-sm text-slate-300 leading-relaxed">
+                        Jl. Rusunawa Pesakih Blok H No.615 RT.016/014, Kel. Duri Kosambi, Kec. Cengkareng, Jakarta
+                        Barat.
+                    </p>
+                    <p class="text-sm text-slate-300">Telp: <button onclick="copyText('+62 856-9765-6629', this)"
+                            class="text-skytech-400 hover:underline cursor-pointer">+62 856-9765-6629</button></p>
+                    <p class="text-sm text-slate-300">Email: <button
+                            onclick="copyText('apurbiantoro13@gmail.com', this)"
+                            class="text-skytech-400 hover:underline cursor-pointer">apurbiantoro13@gmail.com</button>
+                    </p>
+                </div>
+                <form onsubmit="sendMailto(event)" class="space-y-3">
+                    <input id="senderName" type="text" required placeholder="Nama / Perusahaan"
+                        class="w-full px-4 py-2.5 rounded-xl bg-surface-950 border border-slate-700 text-sm text-white focus:outline-none focus:border-skytech-400" />
+                    <input id="roleTitle" type="text" required placeholder="Posisi yang ditawarkan"
+                        class="w-full px-4 py-2.5 rounded-xl bg-surface-950 border border-slate-700 text-sm text-white focus:outline-none focus:border-skytech-400" />
+                    <textarea id="message" rows="3" required placeholder="Detail wawancara atau pesan..."
+                        class="w-full px-4 py-2.5 rounded-xl bg-surface-950 border border-slate-700 text-sm text-white focus:outline-none focus:border-skytech-400"></textarea>
+                    <button type="submit"
+                        class="w-full py-2.5 rounded-xl bg-skytech-500 hover:bg-skytech-400 text-surface-950 font-semibold text-sm transition cursor-pointer">
+                        Kirim Draft Email
+                    </button>
+                </form>
+            </div>
+        </section>
+    </main>
+
+    <!-- Modal -->
+    <div id="modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/75 p-4 no-print"
+        onclick="if(event.target===this) closeModal()">
+        <div class="bg-surface-900 border border-slate-700 rounded-2xl max-w-md w-full p-6 space-y-3">
+            <div class="flex justify-between items-start">
+                <h3 id="m-title" class="text-lg font-bold text-white"></h3>
+                <button onclick="closeModal()"
+                    class="text-xs text-slate-400 hover:text-white cursor-pointer">Tutup</button>
+            </div>
+            <p id="m-desc" class="text-sm text-slate-300 leading-relaxed"></p>
+        </div>
     </div>
-  </div>
 
-  <script>
-    // Scroll progress
-    const progressEl = document.getElementById('scroll-progress');
-    window.addEventListener('scroll', () => {
-      const h = document.documentElement.scrollHeight - window.innerHeight;
-      progressEl.style.width = h > 0 ? `${(window.scrollY / h) * 100}%` : '0%';
-    }, { passive: true });
+    <script>
+        // Scroll progress
+        const progressEl = document.getElementById('scroll-progress');
+        window.addEventListener('scroll', () => {
+            const h = document.documentElement.scrollHeight - window.innerHeight;
+            progressEl.style.width = h > 0 ? `${(window.scrollY / h) * 100}%` : '0%';
+        }, { passive: true });
 
-    // Typewriter
-    const roles = ['Leader IT Support', 'Infrastructure & Network Engineer', 'Systems & Operations Lead'];
-    let rIdx = 0, cIdx = 0, del = false;
-    const twEl = document.getElementById('typewriter');
-    function tickTypewriter() {
-      const cur = roles[rIdx];
-      cIdx = del ? cIdx - 1 : cIdx + 1;
-      twEl.textContent = cur.slice(0, cIdx);
-      if (!del && cIdx === cur.length) { del = true; setTimeout(tickTypewriter, 1600); return; }
-      if (del && cIdx === 0) { del = false; rIdx = (rIdx + 1) % roles.length; }
-      setTimeout(tickTypewriter, del ? 45 : 85);
-    }
-    setTimeout(tickTypewriter, 900);
-
-    // Spotlight + subtle tilt
-    document.querySelectorAll('.glass-card').forEach((card) => {
-      card.addEventListener('mousemove', (e) => {
-        const rect = card.getBoundingClientRect();
-        const x = e.clientX - rect.left;
-        const y = e.clientY - rect.top;
-        card.style.setProperty('--mx', `${x}px`);
-        card.style.setProperty('--my', `${y}px`);
-        if (!card.classList.contains('no-tilt')) {
-          const rx = ((y / rect.height) - 0.5) * -4;
-          const ry = ((x / rect.width) - 0.5) * 4;
-          card.style.transform = `perspective(900px) rotateX(${rx.toFixed(2)}deg) rotateY(${ry.toFixed(2)}deg)`;
+        // Typewriter
+        const roles = ['Leader IT Support', 'Infrastructure & Network Engineer', 'Systems & Operations Lead'];
+        let rIdx = 0, cIdx = 0, del = false;
+        const twEl = document.getElementById('typewriter');
+        function tickTypewriter() {
+            const cur = roles[rIdx];
+            cIdx = del ? cIdx - 1 : cIdx + 1;
+            twEl.textContent = cur.slice(0, cIdx);
+            if (!del && cIdx === cur.length) { del = true; setTimeout(tickTypewriter, 1600); return; }
+            if (del && cIdx === 0) { del = false; rIdx = (rIdx + 1) % roles.length; }
+            setTimeout(tickTypewriter, del ? 45 : 85);
         }
-      });
-      card.addEventListener('mouseleave', () => { card.style.transform = ''; });
-    });
+        setTimeout(tickTypewriter, 900);
 
-    // Reveal + skill bar fill
-    const io = new IntersectionObserver((entries) => {
-      entries.forEach((entry) => {
-        if (!entry.isIntersecting) return;
-        entry.target.classList.add('is-visible');
-        entry.target.querySelectorAll('.skill-bar').forEach((bar) => {
-          bar.style.width = bar.dataset.width;
+        // Spotlight + subtle tilt
+        document.querySelectorAll('.glass-card').forEach((card) => {
+            card.addEventListener('mousemove', (e) => {
+                const rect = card.getBoundingClientRect();
+                const x = e.clientX - rect.left;
+                const y = e.clientY - rect.top;
+                card.style.setProperty('--mx', `${x}px`);
+                card.style.setProperty('--my', `${y}px`);
+                if (!card.classList.contains('no-tilt')) {
+                    const rx = ((y / rect.height) - 0.5) * -4;
+                    const ry = ((x / rect.width) - 0.5) * 4;
+                    card.style.transform = `perspective(900px) rotateX(${rx.toFixed(2)}deg) rotateY(${ry.toFixed(2)}deg)`;
+                }
+            });
+            card.addEventListener('mouseleave', () => { card.style.transform = ''; });
         });
-      });
-    }, { threshold: 0.12 });
-    document.querySelectorAll('.reveal').forEach((el) => io.observe(el));
 
-    // Auto-sliding showcase
-    const slides = [
-      { tag: '01 / 03 • 2023 PRODUCTION', title: 'Infrastruktur Server Utama', desc: 'Membangun infrastruktur server perusahaan dari nol hingga beroperasi penuh, termasuk server backup di lokasi berbeda dan konektivitas antar-site.', img: 'assets/hero-noc.jpg' },
-      { tag: '02 / 03 • NETWORK & SECURITY', title: 'Jaringan Berbasis MikroTik', desc: 'Merancang dan mengimplementasikan infrastruktur jaringan perusahaan secara menyeluruh dengan fokus VPN, firewall, dan virtualisasi.', img: 'assets/hero-noc.jpg' },
-      { tag: '03 / 03 • CROSS-FUNCTIONAL', title: 'HRD, Payroll & Purchasing Alignment', desc: 'Pengalaman SPV HRD dan Admin Purchase membantu menyelaraskan sistem TI dengan alur rekrutmen, penggajian, serta pembelian proyek.', img: 'assets/profil.jpeg' }
-    ];
-    let activeSlide = 0, slideTimer = null;
+        // Reveal + skill bar fill
+        const io = new IntersectionObserver((entries) => {
+            entries.forEach((entry) => {
+                if (!entry.isIntersecting) return;
+                entry.target.classList.add('is-visible');
+                entry.target.querySelectorAll('.skill-bar').forEach((bar) => {
+                    bar.style.width = bar.dataset.width;
+                });
+            });
+        }, { threshold: 0.12 });
+        document.querySelectorAll('.reveal').forEach((el) => io.observe(el));
 
-    function renderSlide() {
-      const s = slides[activeSlide];
-      const box = document.getElementById('slide-content');
-      box.classList.remove('slide-enter');
-      void box.offsetWidth;
-      box.classList.add('slide-enter');
-      document.getElementById('slide-tag').textContent = s.tag;
-      document.getElementById('slide-title').textContent = s.title;
-      document.getElementById('slide-desc').textContent = s.desc;
-      document.getElementById('slide-img').src = s.img;
-      document.getElementById('slide-dots').innerHTML = slides.map((_, i) =>
-        `<button onclick="goSlide(${i})" class="h-2 rounded-full transition-all cursor-pointer ${i === activeSlide ? 'w-6 bg-skytech-400' : 'w-2 bg-slate-600'}"></button>`
-      ).join('');
-    }
-    function goSlide(i) { activeSlide = (i + slides.length) % slides.length; renderSlide(); }
-    function nextSlide() { goSlide(activeSlide + 1); }
-    function prevSlide() { goSlide(activeSlide - 1); }
-    function startAutoSlide() { stopAutoSlide(); slideTimer = setInterval(nextSlide, 4200); }
-    function stopAutoSlide() { if (slideTimer) clearInterval(slideTimer); }
+        // Auto-sliding showcase
+        const slides = [
+            {
+                tag: '01 / 03 • 2023 PRODUCTION',
+                title: 'Infrastruktur Server Utama',
+                desc: 'Membangun infrastruktur server perusahaan dari nol hingga beroperasi penuh, termasuk server backup di lokasi berbeda dan konektivitas antar-site.',
+                img: 'assets/slide-server.jpg'
+            },
+            {
+                tag: '02 / 03 • NETWORK & SECURITY',
+                title: 'Jaringan Berbasis MikroTik',
+                desc: 'Merancang dan mengimplementasikan infrastruktur jaringan perusahaan secara menyeluruh dengan fokus VPN, firewall, dan virtualisasi.',
+                img: 'assets/slide-network.jpg'
+            },
+            {
+                tag: '03 / 03 • CROSS-FUNCTIONAL',
+                title: 'HRD, Payroll & Purchasing Alignment',
+                desc: 'Pengalaman SPV HRD dan Admin Purchase membantu menyelaraskan sistem TI dengan alur rekrutmen, penggajian, serta pembelian proyek.',
+                img: 'assets/slide-ops.jpg'
+            }
+        ];
+        let activeSlide = 0, slideTimer = null;
 
-    // PDF export helper (pastikan bar skill penuh sebelum print)
-    function printResumePDF() {
-      document.querySelectorAll('.reveal').forEach((el) => el.classList.add('is-visible'));
-      document.querySelectorAll('.skill-bar').forEach((bar) => {
-        bar.style.transition = 'none';
-        bar.style.width = bar.dataset.width;
-      });
-      window.print();
-    }
+        function renderSlide() {
+            const s = slides[activeSlide];
+            const box = document.getElementById('slide-content');
+            box.classList.remove('slide-enter');
+            void box.offsetWidth;
+            box.classList.add('slide-enter');
+            document.getElementById('slide-tag').textContent = s.tag;
+            document.getElementById('slide-title').textContent = s.title;
+            document.getElementById('slide-desc').textContent = s.desc;
+            document.getElementById('slide-img').src = s.img;
+            document.getElementById('slide-dots').innerHTML = slides.map((_, i) =>
+                `<button onclick="goSlide(${i})" class="h-2 rounded-full transition-all cursor-pointer ${i === activeSlide ? 'w-6 bg-skytech-400' : 'w-2 bg-slate-600'}"></button>`
+            ).join('');
+        }
+        function goSlide(i) { activeSlide = (i + slides.length) % slides.length; renderSlide(); }
+        function nextSlide() { goSlide(activeSlide + 1); }
+        function prevSlide() { goSlide(activeSlide - 1); }
+        function startAutoSlide() { stopAutoSlide(); slideTimer = setInterval(nextSlide, 4200); }
+        function stopAutoSlide() { if (slideTimer) clearInterval(slideTimer); }
 
-    function openCurrentModal() {
-      const s = slides[activeSlide];
-      document.getElementById('m-title').textContent = s.title;
-      document.getElementById('m-desc').textContent = s.desc;
-      const m = document.getElementById('modal');
-      m.classList.remove('hidden'); m.classList.add('flex');
-    }
-    function closeModal() {
-      const m = document.getElementById('modal');
-      m.classList.add('hidden'); m.classList.remove('flex');
-    }
-    function copyText(text, btn) {
-      navigator.clipboard?.writeText(text);
-      const prev = btn.textContent;
-      btn.textContent = 'Tersalin!';
-      setTimeout(() => { btn.textContent = prev; }, 1400);
-    }
-    function sendMailto(e) {
-      e.preventDefault();
-      const n = document.getElementById('senderName').value.trim();
-      const r = document.getElementById('roleTitle').value.trim();
-      const m = document.getElementById('message').value.trim();
-      window.location.href = `mailto:apurbiantoro13@gmail.com?subject=${encodeURIComponent('Peluang Kerja: ' + r + ' - ' + n)}&body=${encodeURIComponent(m)}`;
-    }
+        // PDF export helper (pastikan bar skill penuh sebelum print)
+        function printResumePDF() {
+            document.querySelectorAll('.reveal').forEach((el) => el.classList.add('is-visible'));
+            document.querySelectorAll('.skill-bar').forEach((bar) => {
+                bar.style.transition = 'none';
+                bar.style.width = bar.dataset.width;
+            });
+            window.print();
+        }
 
-    renderSlide();
-    startAutoSlide();
-  </script>
+        function openCurrentModal() {
+            const s = slides[activeSlide];
+            document.getElementById('m-title').textContent = s.title;
+            document.getElementById('m-desc').textContent = s.desc;
+            const m = document.getElementById('modal');
+            m.classList.remove('hidden'); m.classList.add('flex');
+        }
+        function closeModal() {
+            const m = document.getElementById('modal');
+            m.classList.add('hidden'); m.classList.remove('flex');
+        }
+        function copyText(text, btn) {
+            navigator.clipboard?.writeText(text);
+            const prev = btn.textContent;
+            btn.textContent = 'Tersalin!';
+            setTimeout(() => { btn.textContent = prev; }, 1400);
+        }
+        function sendMailto(e) {
+            e.preventDefault();
+            const n = document.getElementById('senderName').value.trim();
+            const r = document.getElementById('roleTitle').value.trim();
+            const m = document.getElementById('message').value.trim();
+            window.location.href = `mailto:apurbiantoro13@gmail.com?subject=${encodeURIComponent('Peluang Kerja: ' + r + ' - ' + n)}&body=${encodeURIComponent(m)}`;
+        }
+
+        renderSlide();
+        startAutoSlide();
+    </script>
 </body>
+
 </html>

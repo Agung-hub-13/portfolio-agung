@@ -1,0 +1,372 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Agung Purbiantoro — IT Infrastructure &amp; Systems Portfolio</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            navy: {
+              950: '#060c18',
+              900: '#0b1528',
+              800: '#112240',
+              700: '#1d3557',
+            },
+            accent: {
+              400: '#38bdf8',
+              500: '#0ea5e9',
+            }
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    .glass {
+      background: rgba(17, 34, 64, 0.72);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border: 1px solid rgba(148, 163, 184, 0.16);
+    }
+    @media print {
+      .no-print { display: none !important; }
+      body { background: #ffffff !important; color: #0f172a !important; }
+      .glass { background: #ffffff !important; border: 1px solid #cbd5e1 !important; backdrop-filter: none !important; }
+    }
+  </style>
+</head>
+<body class="bg-navy-950 text-slate-100 antialiased selection:bg-accent-500/30 selection:text-accent-400">
+
+  <!-- Navbar -->
+  <header class="sticky top-0 z-50 glass no-print">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between">
+      <a href="#top" class="font-bold tracking-tight text-lg text-white">
+        AP<span class="text-accent-400">.</span>
+      </a>
+      <nav class="hidden md:flex items-center gap-6 text-sm text-slate-300">
+        <a href="#ringkasan" class="hover:text-accent-400 transition">Ringkasan</a>
+        <a href="#pengalaman" class="hover:text-accent-400 transition">Pengalaman</a>
+        <a href="#proyek" class="hover:text-accent-400 transition">Proyek &amp; Keahlian</a>
+        <a href="#pendidikan" class="hover:text-accent-400 transition">Pendidikan</a>
+        <a href="#kontak" class="hover:text-accent-400 transition">Kontak</a>
+      </nav>
+      <div class="flex items-center gap-2">
+        <button onclick="window.print()" class="px-3.5 py-1.5 rounded-lg text-xs font-medium bg-accent-500 hover:bg-accent-400 text-navy-950 transition cursor-pointer">
+          Cetak / Simpan PDF
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="top" class="max-w-6xl mx-auto px-4 sm:px-6 py-12 space-y-16">
+
+    <!-- Hero -->
+    <section id="ringkasan" class="glass rounded-2xl p-7 sm:p-10 relative overflow-hidden">
+      <div class="grid lg:grid-cols-3 gap-8 items-center">
+        <div class="lg:col-span-2 space-y-4">
+          <p class="inline-flex items-center gap-2 text-xs uppercase tracking-widest text-accent-400 font-semibold">
+            <span class="w-2 h-2 rounded-full bg-emerald-400"></span>
+            Leader IT Support &bull; Infrastructure &amp; Operations
+          </p>
+          <h1 class="text-3xl sm:text-5xl font-bold text-white tracking-tight">
+            Agung Purbiantoro
+          </h1>
+          <p class="text-slate-300 leading-relaxed text-sm sm:text-base max-w-2xl">
+            Berpengalaman di bidang IT Infrastructure, Network, Server, Software Development, dan IT Support.
+            Memiliki keahlian dalam pengelolaan jaringan, server, virtualisasi, VPN, firewall, serta pengembangan
+            aplikasi web dan mobile. Terbiasa melakukan troubleshooting, maintenance, dan memastikan sistem IT
+            berjalan stabil, aman, serta mendukung kebutuhan bisnis perusahaan.
+          </p>
+          <div class="flex flex-wrap gap-3 pt-2 no-print">
+            <a href="#kontak" class="px-5 py-2.5 rounded-xl bg-accent-500 hover:bg-accent-400 text-navy-950 font-semibold text-sm transition">
+              Hubungi Saya
+            </a>
+            <a href="https://github.com/Agung-hub-13" target="_blank" rel="noopener noreferrer" class="px-5 py-2.5 rounded-xl border border-slate-600 hover:border-accent-400 text-slate-200 text-sm transition">
+              GitHub
+            </a>
+            <a href="https://www.linkedin.com/in/agung-purbiantoro-a45b491b8/" target="_blank" rel="noopener noreferrer" class="px-5 py-2.5 rounded-xl border border-slate-600 hover:border-accent-400 text-slate-200 text-sm transition">
+              LinkedIn
+            </a>
+          </div>
+        </div>
+
+        <div class="bg-navy-900/90 border border-slate-700/70 rounded-xl p-5 space-y-3 text-sm">
+          <div class="text-xs uppercase tracking-wider text-slate-400 font-semibold">Informasi Kontak</div>
+          <div class="flex items-center justify-between gap-2">
+            <span class="text-slate-400">Telepon</span>
+            <button onclick="copyText('+62 856-9765-6629', this)" class="text-accent-400 hover:underline cursor-pointer">+62 856-9765-6629</button>
+          </div>
+          <div class="flex items-center justify-between gap-2">
+            <span class="text-slate-400">Email</span>
+            <button onclick="copyText('apurbiantoro13@gmail.com', this)" class="text-accent-400 hover:underline cursor-pointer truncate">apurbiantoro13@gmail.com</button>
+          </div>
+          <div class="pt-2 border-t border-slate-800 text-xs text-slate-400 leading-relaxed">
+            Jl. Rusunawa Pesakih Blok H No.615 RT.016/014, Kel. Duri Kosambi, Kec. Cengkareng, Jakarta Barat
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Highlight Proyek Utama -->
+    <section id="proyek" class="space-y-6">
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
+        <div>
+          <h2 class="text-2xl font-bold text-white">Proyek &amp; Fokus Keahlian</h2>
+          <p class="text-sm text-slate-400">Ringkasan implementasi teknis dan kompetensi lintas fungsi.</p>
+        </div>
+        <div class="flex flex-wrap gap-2 no-print" id="filter-buttons">
+          <button data-filter="all" class="filter-btn px-3 py-1.5 rounded-lg text-xs font-medium bg-accent-500 text-navy-950 cursor-pointer">Semua</button>
+          <button data-filter="infra" class="filter-btn px-3 py-1.5 rounded-lg text-xs font-medium bg-navy-800 text-slate-300 hover:text-white cursor-pointer">Infrastruktur &amp; Jaringan</button>
+          <button data-filter="ops" class="filter-btn px-3 py-1.5 rounded-lg text-xs font-medium bg-navy-800 text-slate-300 hover:text-white cursor-pointer">HR, Admin &amp; Operasional</button>
+        </div>
+      </div>
+
+      <div class="grid md:grid-cols-3 gap-5" id="project-grid">
+        <article class="glass rounded-xl p-6 space-y-3" data-category="infra">
+          <span class="text-xs font-semibold text-accent-400">PROYEK 2023 &bull; PRODUCTION</span>
+          <h3 class="text-lg font-bold text-white">Infrastruktur Server Utama</h3>
+          <p class="text-sm text-slate-300 leading-relaxed">
+            Membangun infrastruktur server perusahaan dari awal hingga beroperasi penuh di lingkungan produksi, termasuk server backup lintas lokasi dan konektivitas antar-site.
+          </p>
+        </article>
+
+        <article class="glass rounded-xl p-6 space-y-3" data-category="infra">
+          <span class="text-xs font-semibold text-accent-400">NETWORK &amp; SECURITY</span>
+          <h3 class="text-lg font-bold text-white">Jaringan Berbasis MikroTik</h3>
+          <p class="text-sm text-slate-300 leading-relaxed">
+            Merancang dan mengimplementasikan arsitektur jaringan perusahaan secara menyeluruh, mencakup virtualisasi, VPN, firewall, serta stabilitas layanan harian.
+          </p>
+        </article>
+
+        <article class="glass rounded-xl p-6 space-y-3" data-category="ops">
+          <span class="text-xs font-semibold text-accent-400">CROSS-FUNCTIONAL</span>
+          <h3 class="text-lg font-bold text-white">Operasional, HRD &amp; Purchasing</h3>
+          <p class="text-sm text-slate-300 leading-relaxed">
+            Pengalaman manajerial dan administratif meliputi rekrutmen, penggajian mingguan/bulanan, penataan data pembelian proyek, serta dokumen DO, Invoice, dan Faktur Pajak.
+          </p>
+        </article>
+      </div>
+
+      <div class="grid sm:grid-cols-2 gap-5 pt-2">
+        <div class="glass rounded-xl p-6 space-y-3">
+          <h3 class="font-semibold text-white">Hard Skills</h3>
+          <div class="flex flex-wrap gap-2 text-xs">
+            <span class="px-3 py-1 rounded-full bg-navy-800 border border-slate-700 text-slate-200">IT Infrastructure</span>
+            <span class="px-3 py-1 rounded-full bg-navy-800 border border-slate-700 text-slate-200">MikroTik &amp; Networking</span>
+            <span class="px-3 py-1 rounded-full bg-navy-800 border border-slate-700 text-slate-200">Server &amp; Backup</span>
+            <span class="px-3 py-1 rounded-full bg-navy-800 border border-slate-700 text-slate-200">Virtualisasi</span>
+            <span class="px-3 py-1 rounded-full bg-navy-800 border border-slate-700 text-slate-200">VPN &amp; Firewall</span>
+            <span class="px-3 py-1 rounded-full bg-navy-800 border border-slate-700 text-slate-200">Web &amp; Mobile Dev</span>
+            <span class="px-3 py-1 rounded-full bg-navy-800 border border-slate-700 text-slate-200">Payroll &amp; Admin ERP</span>
+          </div>
+        </div>
+        <div class="glass rounded-xl p-6 space-y-3">
+          <h3 class="font-semibold text-white">Soft Skills</h3>
+          <div class="flex flex-wrap gap-2 text-xs">
+            <span class="px-3 py-1 rounded-full bg-navy-800 border border-slate-700 text-slate-200">Leadership</span>
+            <span class="px-3 py-1 rounded-full bg-navy-800 border border-slate-700 text-slate-200">Troubleshooting</span>
+            <span class="px-3 py-1 rounded-full bg-navy-800 border border-slate-700 text-slate-200">Koordinasi Antar-Tim</span>
+            <span class="px-3 py-1 rounded-full bg-navy-800 border border-slate-700 text-slate-200">Dokumentasi &amp; Kerapihan Data</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Pengalaman Kerja -->
+    <section id="pengalaman" class="space-y-6">
+      <div>
+        <h2 class="text-2xl font-bold text-white">Pengalaman Kerja</h2>
+        <p class="text-sm text-slate-400">Riwayat peran sesuai dokumen CV.</p>
+      </div>
+
+      <div class="space-y-4">
+        <div class="glass rounded-xl p-6">
+          <div class="flex flex-wrap items-baseline justify-between gap-2">
+            <div>
+              <h3 class="text-lg font-bold text-white">Leader IT Support</h3>
+              <p class="text-sm text-accent-400">PT Sentral Layanan Prima &bull; Jakarta Pusat</p>
+            </div>
+            <span class="text-xs px-3 py-1 rounded-full bg-navy-800 text-slate-300">Oct 2022 - Present</span>
+          </div>
+          <ul class="mt-3 space-y-1.5 text-sm text-slate-300 list-disc list-inside">
+            <li>Membangun dan mengimplementasikan infrastruktur server utama perusahaan dari nol hingga beroperasi penuh.</li>
+            <li>Membangun dan mengimplementasikan server backup di lokasi berbeda serta mengintegrasikan konektivitas antar-site.</li>
+            <li>Merancang dan mengimplementasikan infrastruktur jaringan perusahaan berbasis MikroTik secara menyeluruh.</li>
+          </ul>
+        </div>
+
+        <div class="glass rounded-xl p-6">
+          <div class="flex flex-wrap items-baseline justify-between gap-2">
+            <div>
+              <h3 class="text-lg font-bold text-white">SPV HRD</h3>
+              <p class="text-sm text-accent-400">PT Sumber Klik Sejahtera &bull; Jakarta Pusat</p>
+            </div>
+            <span class="text-xs px-3 py-1 rounded-full bg-navy-800 text-slate-300">Jan 2021 - Jun 2022</span>
+          </div>
+          <ul class="mt-3 space-y-1.5 text-sm text-slate-300 list-disc list-inside">
+            <li>Melakukan penggajian karyawan mingguan dan bulanan.</li>
+            <li>Melakukan rekrutmen untuk kebutuhan tiap divisi.</li>
+          </ul>
+        </div>
+
+        <div class="glass rounded-xl p-6">
+          <div class="flex flex-wrap items-baseline justify-between gap-2">
+            <div>
+              <h3 class="text-lg font-bold text-white">Admin Purchase</h3>
+              <p class="text-sm text-accent-400">PT Berdikari Pondasi Perkasa &bull; Jakarta Barat</p>
+            </div>
+            <span class="text-xs px-3 py-1 rounded-full bg-navy-800 text-slate-300">Jul 2020 - Dec 2020</span>
+          </div>
+          <ul class="mt-3 space-y-1.5 text-sm text-slate-300 list-disc list-inside">
+            <li>Melakukan pembelian barang sesuai kebutuhan proyek di masing-masing pool.</li>
+            <li>Merapikan data pembelian agar lebih terstruktur dan mudah dicari.</li>
+          </ul>
+        </div>
+
+        <div class="glass rounded-xl p-6">
+          <div class="flex flex-wrap items-baseline justify-between gap-2">
+            <div>
+              <h3 class="text-lg font-bold text-white">Staff Admin</h3>
+              <p class="text-sm text-accent-400">PT Honindo Utama Semesta &bull; Tangerang</p>
+            </div>
+            <span class="text-xs px-3 py-1 rounded-full bg-navy-800 text-slate-300">Nov 2017 - Jun 2020</span>
+          </div>
+          <ul class="mt-3 space-y-1.5 text-sm text-slate-300 list-disc list-inside">
+            <li>Menginput pembelian barang untuk kebutuhan proyek.</li>
+            <li>Melakukan maintenance hardware dan software saat terjadi kendala.</li>
+          </ul>
+        </div>
+
+        <div class="glass rounded-xl p-6">
+          <div class="flex flex-wrap items-baseline justify-between gap-2">
+            <div>
+              <h3 class="text-lg font-bold text-white">Admin HR &amp; GA</h3>
+              <p class="text-sm text-accent-400">PT Maxindo Mintra Solusi &bull; Jakarta Barat</p>
+            </div>
+            <span class="text-xs px-3 py-1 rounded-full bg-navy-800 text-slate-300">Nov 2016 - Jan 2017</span>
+          </div>
+          <ul class="mt-3 space-y-1.5 text-sm text-slate-300 list-disc list-inside">
+            <li>Penjadwalan rutin driver dan servis rutin kendaraan operasional.</li>
+            <li>Input data kandidat pelamar, pengaturan kerja OB, dan pengecekan kebersihan gedung.</li>
+          </ul>
+        </div>
+
+        <div class="glass rounded-xl p-6">
+          <div class="flex flex-wrap items-baseline justify-between gap-2">
+            <div>
+              <h3 class="text-lg font-bold text-white">Admin Data Entry</h3>
+              <p class="text-sm text-accent-400">PT Tiki Jalur Nugraha Ekakurir</p>
+            </div>
+            <span class="text-xs px-3 py-1 rounded-full bg-navy-800 text-slate-300">Jun 2015 - Jul 2016</span>
+          </div>
+          <ul class="mt-3 space-y-1.5 text-sm text-slate-300 list-disc list-inside">
+            <li>Menginput paket barang konsumen dan membuat resi.</li>
+            <li>Menata paket sesuai lokasi untuk mencegah kesalahan penempatan gudang.</li>
+          </ul>
+        </div>
+
+        <div class="glass rounded-xl p-6">
+          <div class="flex flex-wrap items-baseline justify-between gap-2">
+            <div>
+              <h3 class="text-lg font-bold text-white">Staff Admin</h3>
+              <p class="text-sm text-accent-400">CV Jaya Makmur Abadi &bull; Jakarta Utara</p>
+            </div>
+            <span class="text-xs px-3 py-1 rounded-full bg-navy-800 text-slate-300">Aug 2013 - May 2015</span>
+          </div>
+          <ul class="mt-3 space-y-1.5 text-sm text-slate-300 list-disc list-inside">
+            <li>Menginput absensi karyawan dan membuat data WO untuk karyawan produksi.</li>
+            <li>Membuat DO, Invoice, dan Faktur Pajak.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- Pendidikan -->
+    <section id="pendidikan" class="space-y-6">
+      <h2 class="text-2xl font-bold text-white">Pendidikan</h2>
+      <div class="grid sm:grid-cols-2 gap-5">
+        <div class="glass rounded-xl p-6">
+          <span class="text-xs text-accent-400 font-semibold">Jul 2023 - Jun 2026</span>
+          <h3 class="text-lg font-bold text-white mt-1">Universitas Terbuka &bull; Tangerang</h3>
+          <p class="text-sm text-slate-300">Bachelor of Sistem Informasi</p>
+        </div>
+        <div class="glass rounded-xl p-6">
+          <span class="text-xs text-accent-400 font-semibold">Jul 2010 - Jun 2013</span>
+          <h3 class="text-lg font-bold text-white mt-1">SMK PGRI 35 &bull; Jakarta Barat</h3>
+          <p class="text-sm text-slate-300">Senior High School, Administrasi Perkantoran</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Kontak / Form Lamaran -->
+    <section id="kontak" class="glass rounded-2xl p-7 sm:p-10 no-print">
+      <div class="grid md:grid-cols-2 gap-8 items-start">
+        <div class="space-y-3">
+          <h2 class="text-2xl font-bold text-white">Undangan Wawancara &amp; Kolaborasi</h2>
+          <p class="text-sm text-slate-300 leading-relaxed">
+            Terbuka untuk peluang di bidang IT Infrastructure, Network/System Administration, IT Support Lead,
+            maupun posisi manajerial TI. Kirimkan pesan singkat atau hubungi langsung melalui kanal resmi.
+          </p>
+          <div class="text-sm text-slate-300 space-y-1 pt-2">
+            <p><strong class="text-white">Email:</strong> apurbiantoro13@gmail.com</p>
+            <p><strong class="text-white">LinkedIn:</strong> linkedin.com/in/agung-purbiantoro-a45b491b8</p>
+            <p><strong class="text-white">GitHub:</strong> github.com/Agung-hub-13</p>
+          </div>
+        </div>
+        <form onsubmit="sendMailto(event)" class="space-y-3">
+          <input type="text" id="senderName" required placeholder="Nama / Perusahaan" class="w-full px-4 py-2.5 rounded-xl bg-navy-900 border border-slate-700 text-sm text-white focus:outline-none focus:border-accent-400" />
+          <input type="text" id="roleTitle" required placeholder="Posisi yang ditawarkan (mis. Head of IT / Infra Lead)" class="w-full px-4 py-2.5 rounded-xl bg-navy-900 border border-slate-700 text-sm text-white focus:outline-none focus:border-accent-400" />
+          <textarea id="message" rows="3" required placeholder="Pesan atau detail wawancara..." class="w-full px-4 py-2.5 rounded-xl bg-navy-900 border border-slate-700 text-sm text-white focus:outline-none focus:border-accent-400"></textarea>
+          <button type="submit" class="w-full py-2.5 rounded-xl bg-accent-500 hover:bg-accent-400 text-navy-950 font-semibold text-sm transition cursor-pointer">
+            Buka Draft Email ke Agung
+          </button>
+        </form>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="border-t border-slate-800/80 py-6 text-center text-xs text-slate-400">
+    &copy; <span id="year"></span> Agung Purbiantoro. Dibuat untuk keperluan portofolio lamaran kerja.
+  </footer>
+
+  <script>
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+    function copyText(text, btn) {
+      navigator.clipboard?.writeText(text);
+      const original = btn.textContent;
+      btn.textContent = 'Tersalin!';
+      setTimeout(() => { btn.textContent = original; }, 1500);
+    }
+
+    document.querySelectorAll('.filter-btn').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const filter = btn.dataset.filter;
+        document.querySelectorAll('.filter-btn').forEach((b) => {
+          b.className = 'filter-btn px-3 py-1.5 rounded-lg text-xs font-medium bg-navy-800 text-slate-300 hover:text-white cursor-pointer';
+        });
+        btn.className = 'filter-btn px-3 py-1.5 rounded-lg text-xs font-medium bg-accent-500 text-navy-950 cursor-pointer';
+
+        document.querySelectorAll('#project-grid article').forEach((card) => {
+          const show = filter === 'all' || card.dataset.category === filter;
+          card.classList.toggle('hidden', !show);
+        });
+      });
+    });
+
+    function sendMailto(e) {
+      e.preventDefault();
+      const name = encodeURIComponent(document.getElementById('senderName').value.trim());
+      const role = encodeURIComponent(document.getElementById('roleTitle').value.trim());
+      const msg = encodeURIComponent(document.getElementById('message').value.trim());
+      const subject = `Peluang Kerja: ${role} - ${name}`;
+      window.location.href = `mailto:apurbiantoro13@gmail.com?subject=${subject}&body=${msg}`;
+    }
+  </script>
+</body>
+</html>
